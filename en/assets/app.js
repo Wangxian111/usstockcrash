@@ -1,53 +1,54 @@
 /* ==========================================================================
    US Stock Crash Radar · 3-Layer Trend Dashboard (home)
    Main layer: 7-condition 3-tier tracking; auxiliary: 6-signal fundamental risk score.
-   Data is a 2026-12-02 snapshot, not live quotes.
+   Data is a 2026-12-04 snapshot, not live quotes.
    ========================================================================== */
 
 "use strict";
 
 const PAGE_DATA = {
-  asOf: "2026-12-02",
+  asOf: "2026-12-04",
 
   layer: {
-    score: 3,
+    score: 5,
     total: 7,
-    tier: "Calm",
-    tone: "good",
+    tier: "Warning",
+    tone: "warn",
     confirmed: false,
-    volumeRatio: 0.54,
+    volumeRatio: 0.92,
     volumeThreshold: 1.5,
-    summary: "3/7 conditions triggered; 200DMA, RSI, VIX and MACD not triggered; volume at 0.54× is below 1.5×, so the confirmation tier is not established.",
+    summary: "5/7 conditions triggered; VIX and MACD not triggered; volume at 0.92× is below 1.5×, so the confirmation tier is not established.",
     tags: [
+      { text: "Below 200DMA", tone: "warn" },
       { text: "Below 50DMA", tone: "warn" },
       { text: "Below 30WMA (weekly)", tone: "warn" },
       { text: "ATR 97th pct", tone: "warn" },
-      { text: "RSI 49.5", tone: "mid" },
+      { text: "RSI 44.7", tone: "mid" },
       { text: "VIX unconfirmed", tone: "" }
     ],
     conditions: [
-      { name: "Close < 200-day MA", type: "Trend", reading: "+0.6% above 200DMA", percentile: 21, threshold: "Bottom 20%", active: false, note: "Long-term trend not yet broken" },
-      { name: "Close < 50-day MA", type: "Trend", reading: "−2.17% below 50DMA", percentile: 14, threshold: "Bottom 20%", active: true, note: "Short-term trend weakening" },
-      { name: "RSI(14) bottom 20%", type: "Momentum", reading: "RSI 49.5", percentile: 28, threshold: "Bottom 20%", active: false, note: "Momentum neutral" },
-      { name: "Weekly close < 30-week MA", type: "Weekly", reading: "−3.11% below 30WMA", percentile: 12, threshold: "Bottom 20%", active: true, note: "Weekly trend weakening" },
+      { name: "Close < 200-day MA", type: "Trend", reading: "−0.9% below 200DMA", percentile: 17, threshold: "Bottom 20%", active: true, note: "Long-term trend broken" },
+      { name: "Close < 50-day MA", type: "Trend", reading: "−3.42% below 50DMA", percentile: 11, threshold: "Bottom 20%", active: true, note: "Short-term trend weakening" },
+      { name: "RSI(14) bottom 20%", type: "Momentum", reading: "RSI 44.7", percentile: 18, threshold: "Bottom 20%", active: true, note: "Momentum on the weak side" },
+      { name: "Weekly close < 30-week MA", type: "Weekly", reading: "−3.10% below 30WMA", percentile: 12, threshold: "Bottom 20%", active: true, note: "Weekly trend weakening" },
       { name: "ATR top 20%", type: "Volatility", reading: "ATR 97th percentile", percentile: 97, threshold: "Top 20%", active: true, note: "Volatility elevated" },
-      { name: "VIX top 20%", type: "Volatility", reading: "VIX 18.4 (59th pct)", percentile: 59, threshold: "Top 20%", active: false, note: "VIX has not reached the high zone" },
-      { name: "MACD histogram bottom 20%", type: "Momentum", reading: "MACD hist +0.27% of price", percentile: 85, threshold: "Bottom 20%", active: false, note: "Momentum not weakening" }
+      { name: "VIX top 20%", type: "Volatility", reading: "VIX 21.7 (75th pct)", percentile: 75, threshold: "Top 20%", active: false, note: "VIX has not reached the high zone" },
+      { name: "MACD histogram bottom 20%", type: "Momentum", reading: "MACD hist +0.29% of price", percentile: 86, threshold: "Bottom 20%", active: false, note: "Momentum not weakening" }
     ]
   },
 
   auxiliary: {
-    score: 28.8,
+    score: 27.7,
     band: "Watch",
     tone: "mid",
-    pct: 59.3,
-    note: "Auxiliary score 28.8 (Watch); the main contribution is valuation at the 99.6th percentile (14.9/15), while credit/breadth/rates/macro are all dark. It aligns with the main layer's 3/7 Calm.",
+    pct: 52.4,
+    note: "Auxiliary score 27.7 (Watch); the main contribution is valuation at the 99.6th percentile (14.9/15), while credit/breadth/macro are all dark. It diverges from the main layer's 5/7 Warning: the technical layer deteriorated first and the fundamental layer has not confirmed.",
     signals: [
-      { name: "Credit", value: 18.5, weight: 25, contribution: 4.6, note: "Credit stress low" },
+      { name: "Credit", value: 19.6, weight: 25, contribution: 4.9, note: "Credit stress low" },
       { name: "Breadth", value: 0.0, weight: 20, contribution: 0.0, note: "Equal/cap weight not deteriorating" },
       { name: "Valuation", value: 99.6, weight: 15, contribution: 14.9, note: "CAPE extremely high — main driver" },
-      { name: "Volatility", value: 31.7, weight: 15, contribution: 4.8, note: "VIX/term structure mid-range" },
-      { name: "Rates", value: 16.5, weight: 10, contribution: 1.6, note: "Real rates/curve benign" },
+      { name: "Volatility", value: 41.5, weight: 15, contribution: 6.2, note: "VIX/term structure mid-range" },
+      { name: "Rates", value: 26.0, weight: 10, contribution: 2.6, note: "Rate pressure moderate" },
       { name: "Macro", value: 0.0, weight: 15, contribution: 0.0, note: "Unemployment not triggered" },
       { name: "Leverage / liquidity", value: null, weight: null, contribution: null, note: "Not modeled (insufficient free NFCI history)" },
       { name: "Sentiment / flows", value: null, weight: null, contribution: null, note: "Not modeled (no reliable free history)" },
