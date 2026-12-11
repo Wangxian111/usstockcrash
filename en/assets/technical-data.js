@@ -1,8 +1,8 @@
 const TECHNICAL_DATA = {
   "meta": {
-    "generatedAt": "2026-12-10 13:50",
+    "generatedAt": "2026-12-11 14:23",
     "windowStart": "2017-11-01",
-    "windowEnd": "2026-06-11",
+    "windowEnd": "2026-06-12",
     "horizonDays": 126,
     "drawdownThreshold": -0.1,
     "baseRate": 23.4,
@@ -20,6 +20,18 @@ const TECHNICAL_DATA = {
   },
   "indicators": [
     {
+      "name": "RSI(14) < 40 (weakening)",
+      "kind": "Momentum",
+      "signalDays": 39,
+      "triggers": 28,
+      "precision": 33.3,
+      "lift": 1.46,
+      "recall": 2.3,
+      "fpr": 1.4,
+      "avgFwdDd": -7.6,
+      "medianFwdDd": -4.2
+    },
+    {
       "name": "Weekly Bollinger width < 20th percentile",
       "kind": "Weekly",
       "signalDays": 375,
@@ -34,14 +46,26 @@ const TECHNICAL_DATA = {
     {
       "name": "ATR percentile > 80% (high volatility)",
       "kind": "Volatility",
-      "signalDays": 163,
+      "signalDays": 164,
       "triggers": 30,
-      "precision": 28.2,
-      "lift": 1.24,
+      "precision": 28.0,
+      "lift": 1.23,
       "recall": 8.2,
-      "fpr": 6.4,
+      "fpr": 6.5,
       "avgFwdDd": -6.8,
       "medianFwdDd": -3.2
+    },
+    {
+      "name": "Weekly MACD line < signal line",
+      "kind": "Weekly",
+      "signalDays": 504,
+      "triggers": 40,
+      "precision": 26.6,
+      "lift": 1.17,
+      "recall": 24.0,
+      "fpr": 20.2,
+      "avgFwdDd": -7.7,
+      "medianFwdDd": -5.1
     },
     {
       "name": "Close < 50-day MA",
@@ -68,18 +92,6 @@ const TECHNICAL_DATA = {
       "medianFwdDd": -4.3
     },
     {
-      "name": "Weekly MACD line < signal line",
-      "kind": "Weekly",
-      "signalDays": 518,
-      "triggers": 40,
-      "precision": 25.9,
-      "lift": 1.14,
-      "recall": 24.0,
-      "fpr": 21.0,
-      "avgFwdDd": -7.6,
-      "medianFwdDd": -4.6
-    },
-    {
       "name": "Gap down (daily)",
       "kind": "Candlestick",
       "signalDays": 203,
@@ -90,18 +102,6 @@ const TECHNICAL_DATA = {
       "fpr": 8.3,
       "avgFwdDd": -7.4,
       "medianFwdDd": -3.9
-    },
-    {
-      "name": "RSI(14) < 40 (weakening)",
-      "kind": "Momentum",
-      "signalDays": 52,
-      "triggers": 30,
-      "precision": 25.0,
-      "lift": 1.1,
-      "recall": 2.3,
-      "fpr": 2.1,
-      "avgFwdDd": -5.9,
-      "medianFwdDd": -2.1
     },
     {
       "name": "Volume > 1.5x 20-day average",
@@ -119,7 +119,7 @@ const TECHNICAL_DATA = {
       "name": "MACD line < signal line",
       "kind": "Momentum",
       "signalDays": 712,
-      "triggers": 99,
+      "triggers": 98,
       "precision": 23.3,
       "lift": 1.02,
       "recall": 29.7,
@@ -152,28 +152,16 @@ const TECHNICAL_DATA = {
       "medianFwdDd": -3.5
     },
     {
-      "name": "Weekly RSI(14) > 70 (overbought)",
-      "kind": "Weekly",
-      "signalDays": 282,
-      "triggers": 15,
-      "precision": 19.1,
-      "lift": 0.84,
-      "recall": 9.7,
-      "fpr": 12.5,
-      "avgFwdDd": -7.9,
-      "medianFwdDd": -3.9
-    },
-    {
       "name": "RSI(14) > 70 (overbought)",
       "kind": "Overbought",
-      "signalDays": 211,
-      "triggers": 61,
-      "precision": 18.0,
-      "lift": 0.79,
+      "signalDays": 232,
+      "triggers": 65,
+      "precision": 16.4,
+      "lift": 0.72,
       "recall": 6.8,
-      "fpr": 9.5,
-      "avgFwdDd": -7.3,
-      "medianFwdDd": -2.8
+      "fpr": 10.6,
+      "avgFwdDd": -6.7,
+      "medianFwdDd": -2.4
     },
     {
       "name": "Close > upper Bollinger band",
@@ -186,6 +174,18 @@ const TECHNICAL_DATA = {
       "fpr": 4.4,
       "avgFwdDd": -5.9,
       "medianFwdDd": -3.3
+    },
+    {
+      "name": "Weekly RSI(14) > 70 (overbought)",
+      "kind": "Weekly",
+      "signalDays": 418,
+      "triggers": 19,
+      "precision": 12.9,
+      "lift": 0.57,
+      "recall": 9.7,
+      "fpr": 19.9,
+      "avgFwdDd": -5.7,
+      "medianFwdDd": -2.4
     },
     {
       "name": "50-day MA < 200-day MA (death cross)",
@@ -204,14 +204,14 @@ const TECHNICAL_DATA = {
     {
       "name": "ATR percentile > 80% (high volatility)",
       "kind": "Volatility",
-      "signalDays": 509,
+      "signalDays": 510,
       "triggers": 29,
-      "precision": 37.9,
+      "precision": 37.8,
       "lift": 1.62,
       "recall": 34.5,
       "fpr": 17.3,
       "avgFwdDd": -7.4,
-      "medianFwdDd": -4.8
+      "medianFwdDd": -4.9
     },
     {
       "name": "Close < 200-day MA",
@@ -240,14 +240,14 @@ const TECHNICAL_DATA = {
     {
       "name": "RSI(14) < 40 (weakening)",
       "kind": "Momentum",
-      "signalDays": 249,
-      "triggers": 70,
-      "precision": 34.1,
-      "lift": 1.46,
+      "signalDays": 236,
+      "triggers": 68,
+      "precision": 36.0,
+      "lift": 1.54,
       "recall": 15.2,
-      "fpr": 9.0,
-      "avgFwdDd": -7.0,
-      "medianFwdDd": -4.6
+      "fpr": 8.3,
+      "avgFwdDd": -7.4,
+      "medianFwdDd": -5.0
     },
     {
       "name": "Volume > 1.5x 20-day average",
@@ -276,14 +276,14 @@ const TECHNICAL_DATA = {
     {
       "name": "Weekly MACD line < signal line",
       "kind": "Weekly",
-      "signalDays": 1009,
+      "signalDays": 995,
       "triggers": 21,
-      "precision": 29.2,
-      "lift": 1.25,
+      "precision": 29.6,
+      "lift": 1.27,
       "recall": 52.8,
-      "fpr": 39.0,
-      "avgFwdDd": -7.1,
-      "medianFwdDd": -4.6
+      "fpr": 38.3,
+      "avgFwdDd": -7.2,
+      "medianFwdDd": -4.8
     },
     {
       "name": "Weekly Bollinger width < 20th percentile",
@@ -301,7 +301,7 @@ const TECHNICAL_DATA = {
       "name": "MACD line < signal line",
       "kind": "Momentum",
       "signalDays": 1132,
-      "triggers": 106,
+      "triggers": 105,
       "precision": 25.4,
       "lift": 1.09,
       "recall": 51.5,
@@ -346,18 +346,6 @@ const TECHNICAL_DATA = {
       "medianFwdDd": -3.6
     },
     {
-      "name": "Weekly RSI(14) > 70 (overbought)",
-      "kind": "Weekly",
-      "signalDays": 284,
-      "triggers": 15,
-      "precision": 19.0,
-      "lift": 0.81,
-      "recall": 9.7,
-      "fpr": 12.6,
-      "avgFwdDd": -7.9,
-      "medianFwdDd": -4.0
-    },
-    {
       "name": "Outside-down day (daily)",
       "kind": "Candlestick",
       "signalDays": 145,
@@ -372,14 +360,14 @@ const TECHNICAL_DATA = {
     {
       "name": "RSI(14) > 70 (overbought)",
       "kind": "Overbought",
-      "signalDays": 226,
-      "triggers": 64,
-      "precision": 18.1,
-      "lift": 0.77,
+      "signalDays": 247,
+      "triggers": 68,
+      "precision": 16.6,
+      "lift": 0.71,
       "recall": 7.3,
-      "fpr": 10.1,
-      "avgFwdDd": -7.4,
-      "medianFwdDd": -3.4
+      "fpr": 11.3,
+      "avgFwdDd": -6.8,
+      "medianFwdDd": -2.5
     },
     {
       "name": "Bollinger width < 20th percentile (squeeze)",
@@ -404,47 +392,59 @@ const TECHNICAL_DATA = {
       "fpr": 5.2,
       "avgFwdDd": -5.9,
       "medianFwdDd": -3.5
+    },
+    {
+      "name": "Weekly RSI(14) > 70 (overbought)",
+      "kind": "Weekly",
+      "signalDays": 420,
+      "triggers": 19,
+      "precision": 12.9,
+      "lift": 0.55,
+      "recall": 9.7,
+      "fpr": 20.0,
+      "avgFwdDd": -5.7,
+      "medianFwdDd": -2.4
     }
   ],
   "nearHighBaseRate": 22.8,
   "models": {
     "fundamental": {
       "top20": {
-        "n": 793,
+        "n": 794,
         "alerts": 160,
-        "hits": 16,
+        "hits": 17,
         "alertRate": 20.2,
-        "precision": 10.0,
+        "precision": 10.6,
         "precisionCI": [
-          6.2,
-          15.6
+          6.7,
+          16.4
         ],
-        "recall": 10.7,
-        "fpr": 22.4,
-        "auc": 0.363,
+        "recall": 11.4,
+        "fpr": 22.2,
+        "auc": 0.364,
         "baseRate": 18.8,
-        "lift": 0.53
+        "lift": 0.57
       },
       "top10": {
-        "n": 793,
+        "n": 794,
         "alerts": 81,
-        "hits": 10,
+        "hits": 11,
         "alertRate": 10.2,
-        "precision": 12.3,
+        "precision": 13.6,
         "precisionCI": [
-          6.8,
-          21.3
+          7.8,
+          22.7
         ],
-        "recall": 6.7,
-        "fpr": 11.0,
-        "auc": 0.363,
+        "recall": 7.4,
+        "fpr": 10.9,
+        "auc": 0.364,
         "baseRate": 18.8,
-        "lift": 0.66
+        "lift": 0.72
       }
     },
     "technical": {
       "top20": {
-        "n": 773,
+        "n": 774,
         "alerts": 156,
         "hits": 48,
         "alertRate": 20.2,
@@ -455,30 +455,30 @@ const TECHNICAL_DATA = {
         ],
         "recall": 32.2,
         "fpr": 17.3,
-        "auc": 0.536,
+        "auc": 0.535,
         "baseRate": 19.3,
         "lift": 1.6
       },
       "top10": {
-        "n": 773,
+        "n": 774,
         "alerts": 79,
-        "hits": 32,
+        "hits": 33,
         "alertRate": 10.2,
-        "precision": 40.5,
+        "precision": 41.8,
         "precisionCI": [
-          30.4,
-          51.5
+          31.5,
+          52.8
         ],
-        "recall": 21.5,
-        "fpr": 7.5,
-        "auc": 0.536,
+        "recall": 22.1,
+        "fpr": 7.4,
+        "auc": 0.535,
         "baseRate": 19.3,
-        "lift": 2.1
+        "lift": 2.17
       }
     },
     "combined": {
       "top20": {
-        "n": 773,
+        "n": 774,
         "alerts": 156,
         "hits": 39,
         "alertRate": 20.2,
@@ -488,32 +488,32 @@ const TECHNICAL_DATA = {
           32.3
         ],
         "recall": 26.2,
-        "fpr": 18.8,
-        "auc": 0.476,
+        "fpr": 18.7,
+        "auc": 0.477,
         "baseRate": 19.3,
         "lift": 1.3
       },
       "top10": {
-        "n": 773,
+        "n": 774,
         "alerts": 79,
-        "hits": 18,
+        "hits": 19,
         "alertRate": 10.2,
-        "precision": 22.8,
+        "precision": 24.1,
         "precisionCI": [
-          14.9,
-          33.2
+          16.0,
+          34.5
         ],
-        "recall": 12.1,
-        "fpr": 9.8,
-        "auc": 0.476,
+        "recall": 12.8,
+        "fpr": 9.6,
+        "auc": 0.477,
         "baseRate": 19.3,
-        "lift": 1.18
+        "lift": 1.25
       }
     }
   },
   "rules": {
     "fund_score >= 45": {
-      "n": 971,
+      "n": 972,
       "alerts": 10,
       "hits": 0,
       "alertRate": 1.0,
@@ -529,10 +529,10 @@ const TECHNICAL_DATA = {
       "lift": 0.0
     },
     "fund_pct >= 80": {
-      "n": 971,
+      "n": 972,
       "alerts": 185,
       "hits": 38,
-      "alertRate": 19.1,
+      "alertRate": 19.0,
       "precision": 20.5,
       "precisionCI": [
         15.3,
@@ -545,10 +545,10 @@ const TECHNICAL_DATA = {
       "lift": 0.97
     },
     "RSI(14) > 70": {
-      "n": 971,
+      "n": 972,
       "alerts": 119,
       "hits": 18,
-      "alertRate": 12.3,
+      "alertRate": 12.2,
       "precision": 15.1,
       "precisionCI": [
         9.8,
@@ -594,16 +594,16 @@ const TECHNICAL_DATA = {
       "testDays": 250,
       "baseRate": 18.0,
       "skipped": false,
-      "fundamental_precision20": 4.0,
-      "fundamental_recall20": 4.4,
-      "fundamental_auc": 0.15,
+      "fundamental_precision20": 6.0,
+      "fundamental_recall20": 6.7,
+      "fundamental_auc": 0.157,
       "fundamental_alerts20": 50,
-      "fundamental_precision10": 0.0,
-      "fundamental_recall10": 0.0,
+      "fundamental_precision10": 4.0,
+      "fundamental_recall10": 2.2,
       "fundamental_alerts10": 25,
       "technical_precision20": 0.0,
       "technical_recall20": 0.0,
-      "technical_auc": 0.131,
+      "technical_auc": 0.103,
       "technical_alerts20": 50,
       "technical_precision10": 0.0,
       "technical_recall10": 0.0,
@@ -641,24 +641,24 @@ const TECHNICAL_DATA = {
       "skipped": false,
       "fundamental_precision20": 2.0,
       "fundamental_recall20": 1.6,
-      "fundamental_auc": 0.179,
+      "fundamental_auc": 0.178,
       "fundamental_alerts20": 49,
       "fundamental_precision10": 0.0,
       "fundamental_recall10": 0.0,
       "fundamental_alerts10": 25,
       "technical_precision20": 42.9,
       "technical_recall20": 33.3,
-      "technical_auc": 0.706,
+      "technical_auc": 0.714,
       "technical_alerts20": 49,
-      "technical_precision10": 48.0,
-      "technical_recall10": 19.0,
+      "technical_precision10": 52.0,
+      "technical_recall10": 20.6,
       "technical_alerts10": 25,
-      "combined_precision20": 18.4,
-      "combined_recall20": 14.3,
-      "combined_auc": 0.53,
+      "combined_precision20": 16.3,
+      "combined_recall20": 12.7,
+      "combined_auc": 0.534,
       "combined_alerts20": 49,
-      "combined_precision10": 12.0,
-      "combined_recall10": 4.8,
+      "combined_precision10": 16.0,
+      "combined_recall10": 6.3,
       "combined_alerts10": 25,
       "rule45_precision": null,
       "rule45_alerts": 0,
@@ -672,7 +672,7 @@ const TECHNICAL_DATA = {
       "skipped": false,
       "fundamental_precision20": 31.7,
       "fundamental_recall20": 31.7,
-      "fundamental_auc": 0.56,
+      "fundamental_auc": 0.562,
       "fundamental_alerts20": 41,
       "fundamental_precision10": 47.6,
       "fundamental_recall10": 24.4,
@@ -684,8 +684,8 @@ const TECHNICAL_DATA = {
       "technical_precision10": 95.2,
       "technical_recall10": 48.8,
       "technical_alerts10": 21,
-      "combined_precision20": 73.2,
-      "combined_recall20": 73.2,
+      "combined_precision20": 75.6,
+      "combined_recall20": 75.6,
       "combined_auc": 0.945,
       "combined_alerts20": 41,
       "combined_precision10": 71.4,
@@ -698,7 +698,7 @@ const TECHNICAL_DATA = {
     },
     {
       "year": 2026,
-      "testDays": 98,
+      "testDays": 99,
       "baseRate": 0.0,
       "skipped": false,
       "fundamental_precision20": 0.0,
@@ -3611,9 +3611,9 @@ const TECHNICAL_DATA = {
     },
     {
       "d": "2026-12-11",
-      "close": 724.75,
-      "sma200": 735.21,
-      "dd": -7.0
+      "close": 703.5,
+      "sma200": 735.26,
+      "dd": -9.7
     }
   ]
 };
