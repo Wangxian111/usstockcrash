@@ -1,8 +1,8 @@
 const TECHNICAL_DATA = {
   "meta": {
-    "generatedAt": "2026-12-11 14:23",
+    "generatedAt": "2026-12-12 14:15",
     "windowStart": "2017-11-01",
-    "windowEnd": "2026-06-12",
+    "windowEnd": "2026-06-15",
     "horizonDays": 126,
     "drawdownThreshold": -0.1,
     "baseRate": 23.4,
@@ -25,7 +25,7 @@ const TECHNICAL_DATA = {
       "signalDays": 39,
       "triggers": 28,
       "precision": 33.3,
-      "lift": 1.46,
+      "lift": 1.47,
       "recall": 2.3,
       "fpr": 1.4,
       "avgFwdDd": -7.6,
@@ -39,16 +39,16 @@ const TECHNICAL_DATA = {
       "precision": 31.5,
       "lift": 1.38,
       "recall": 21.1,
-      "fpr": 14.1,
+      "fpr": 14.0,
       "avgFwdDd": -9.2,
       "medianFwdDd": -7.1
     },
     {
       "name": "ATR 分位 > 80%（高波动）",
       "kind": "波动率",
-      "signalDays": 164,
+      "signalDays": 165,
       "triggers": 30,
-      "precision": 28.0,
+      "precision": 27.9,
       "lift": 1.23,
       "recall": 8.2,
       "fpr": 6.5,
@@ -118,14 +118,14 @@ const TECHNICAL_DATA = {
     {
       "name": "MACD 线 < 信号线",
       "kind": "动量",
-      "signalDays": 712,
+      "signalDays": 713,
       "triggers": 98,
       "precision": 23.3,
       "lift": 1.02,
       "recall": 29.7,
       "fpr": 29.9,
       "avgFwdDd": -6.7,
-      "medianFwdDd": -3.7
+      "medianFwdDd": -3.8
     },
     {
       "name": "布林带宽 < 20% 分位（挤压）",
@@ -135,7 +135,7 @@ const TECHNICAL_DATA = {
       "precision": 20.9,
       "lift": 0.92,
       "recall": 15.2,
-      "fpr": 17.6,
+      "fpr": 17.5,
       "avgFwdDd": -6.6,
       "medianFwdDd": -3.1
     },
@@ -204,12 +204,12 @@ const TECHNICAL_DATA = {
     {
       "name": "ATR 分位 > 80%（高波动）",
       "kind": "波动率",
-      "signalDays": 510,
+      "signalDays": 511,
       "triggers": 29,
       "precision": 37.8,
-      "lift": 1.62,
+      "lift": 1.61,
       "recall": 34.5,
-      "fpr": 17.3,
+      "fpr": 17.4,
       "avgFwdDd": -7.4,
       "medianFwdDd": -4.9
     },
@@ -300,12 +300,12 @@ const TECHNICAL_DATA = {
     {
       "name": "MACD 线 < 信号线",
       "kind": "动量",
-      "signalDays": 1132,
+      "signalDays": 1133,
       "triggers": 105,
       "precision": 25.4,
       "lift": 1.09,
       "recall": 51.5,
-      "fpr": 46.1,
+      "fpr": 46.2,
       "avgFwdDd": -6.6,
       "medianFwdDd": -4.0
     },
@@ -353,7 +353,7 @@ const TECHNICAL_DATA = {
       "precision": 18.6,
       "lift": 0.8,
       "recall": 4.8,
-      "fpr": 6.5,
+      "fpr": 6.4,
       "avgFwdDd": -6.0,
       "medianFwdDd": -3.5
     },
@@ -406,27 +406,27 @@ const TECHNICAL_DATA = {
       "medianFwdDd": -2.4
     }
   ],
-  "nearHighBaseRate": 22.8,
+  "nearHighBaseRate": 22.7,
   "models": {
     "fundamental": {
       "top20": {
-        "n": 794,
+        "n": 795,
         "alerts": 160,
         "hits": 17,
-        "alertRate": 20.2,
+        "alertRate": 20.1,
         "precision": 10.6,
         "precisionCI": [
           6.7,
           16.4
         ],
         "recall": 11.4,
-        "fpr": 22.2,
+        "fpr": 22.1,
         "auc": 0.364,
-        "baseRate": 18.8,
+        "baseRate": 18.7,
         "lift": 0.57
       },
       "top10": {
-        "n": 794,
+        "n": 795,
         "alerts": 81,
         "hits": 11,
         "alertRate": 10.2,
@@ -436,18 +436,18 @@ const TECHNICAL_DATA = {
           22.7
         ],
         "recall": 7.4,
-        "fpr": 10.9,
+        "fpr": 10.8,
         "auc": 0.364,
-        "baseRate": 18.8,
+        "baseRate": 18.7,
         "lift": 0.72
       }
     },
     "technical": {
       "top20": {
-        "n": 774,
+        "n": 775,
         "alerts": 156,
         "hits": 48,
-        "alertRate": 20.2,
+        "alertRate": 20.1,
         "precision": 30.8,
         "precisionCI": [
           24.1,
@@ -456,11 +456,11 @@ const TECHNICAL_DATA = {
         "recall": 32.2,
         "fpr": 17.3,
         "auc": 0.535,
-        "baseRate": 19.3,
+        "baseRate": 19.2,
         "lift": 1.6
       },
       "top10": {
-        "n": 774,
+        "n": 775,
         "alerts": 79,
         "hits": 33,
         "alertRate": 10.2,
@@ -470,18 +470,18 @@ const TECHNICAL_DATA = {
           52.8
         ],
         "recall": 22.1,
-        "fpr": 7.4,
+        "fpr": 7.3,
         "auc": 0.535,
-        "baseRate": 19.3,
+        "baseRate": 19.2,
         "lift": 2.17
       }
     },
     "combined": {
       "top20": {
-        "n": 774,
+        "n": 775,
         "alerts": 156,
         "hits": 39,
-        "alertRate": 20.2,
+        "alertRate": 20.1,
         "precision": 25.0,
         "precisionCI": [
           18.9,
@@ -490,11 +490,11 @@ const TECHNICAL_DATA = {
         "recall": 26.2,
         "fpr": 18.7,
         "auc": 0.477,
-        "baseRate": 19.3,
+        "baseRate": 19.2,
         "lift": 1.3
       },
       "top10": {
-        "n": 774,
+        "n": 775,
         "alerts": 79,
         "hits": 19,
         "alertRate": 10.2,
@@ -506,14 +506,14 @@ const TECHNICAL_DATA = {
         "recall": 12.8,
         "fpr": 9.6,
         "auc": 0.477,
-        "baseRate": 19.3,
+        "baseRate": 19.2,
         "lift": 1.25
       }
     }
   },
   "rules": {
     "fund_score >= 45": {
-      "n": 972,
+      "n": 973,
       "alerts": 10,
       "hits": 0,
       "alertRate": 1.0,
@@ -529,7 +529,7 @@ const TECHNICAL_DATA = {
       "lift": 0.0
     },
     "fund_pct >= 80": {
-      "n": 972,
+      "n": 973,
       "alerts": 185,
       "hits": 38,
       "alertRate": 19.0,
@@ -539,13 +539,13 @@ const TECHNICAL_DATA = {
         26.9
       ],
       "recall": 18.5,
-      "fpr": 19.2,
+      "fpr": 19.1,
       "auc": 0.497,
       "baseRate": 21.1,
       "lift": 0.97
     },
     "RSI(14) > 70": {
-      "n": 972,
+      "n": 973,
       "alerts": 119,
       "hits": 18,
       "alertRate": 12.2,
@@ -576,7 +576,7 @@ const TECHNICAL_DATA = {
     "precision": 31.5,
     "lift": 1.38,
     "recall": 21.1,
-    "fpr": 14.1,
+    "fpr": 14.0,
     "avgFwdDd": -9.2,
     "medianFwdDd": -7.1
   },
@@ -698,7 +698,7 @@ const TECHNICAL_DATA = {
     },
     {
       "year": 2026,
-      "testDays": 99,
+      "testDays": 100,
       "baseRate": 0.0,
       "skipped": false,
       "fundamental_precision20": 0.0,
@@ -3611,9 +3611,9 @@ const TECHNICAL_DATA = {
     },
     {
       "d": "2026-12-11",
-      "close": 703.5,
-      "sma200": 735.26,
-      "dd": -9.7
+      "close": 705.29,
+      "sma200": 735.34,
+      "dd": -9.5
     }
   ]
 };

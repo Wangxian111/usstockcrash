@@ -1,10 +1,10 @@
 const BACKTEST_DATA = {
   "meta": {
-    "generatedAt": "2026-12-11 14:23",
+    "generatedAt": "2026-12-12 14:15",
     "windowStart": "2017-06-13",
-    "windowEnd": "2026-12-10",
+    "windowEnd": "2026-12-11",
     "priceStart": "2016-12-12",
-    "priceEnd": "2026-12-10",
+    "priceEnd": "2026-12-11",
     "weights": {
       "credit": 25,
       "breadth": 20,
@@ -2016,7 +2016,7 @@ const BACKTEST_DATA = {
     },
     {
       "d": "2026-12-11",
-      "v": 29.6
+      "v": 30.1
     }
   ],
   "seriesPct": [
@@ -3902,7 +3902,7 @@ const BACKTEST_DATA = {
     },
     {
       "d": "2026-12-11",
-      "v": 64.6
+      "v": 67.7
     }
   ],
   "episodes": [
