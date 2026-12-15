@@ -1,8 +1,8 @@
 const TECHNICAL_DATA = {
   "meta": {
-    "generatedAt": "2026-12-14 13:18",
+    "generatedAt": "2026-12-15 19:03",
     "windowStart": "2017-11-01",
-    "windowEnd": "2026-06-15",
+    "windowEnd": "2026-06-16",
     "horizonDays": 126,
     "drawdownThreshold": -0.1,
     "baseRate": 23.4,
@@ -20,12 +20,24 @@ const TECHNICAL_DATA = {
   },
   "indicators": [
     {
+      "name": "ATR 分位 > 80%（高波动）",
+      "kind": "波动率",
+      "signalDays": 129,
+      "triggers": 24,
+      "precision": 35.7,
+      "lift": 1.57,
+      "recall": 8.2,
+      "fpr": 4.5,
+      "avgFwdDd": -8.5,
+      "medianFwdDd": -6.1
+    },
+    {
       "name": "RSI(14) < 40（走弱）",
       "kind": "动量",
       "signalDays": 39,
       "triggers": 28,
       "precision": 33.3,
-      "lift": 1.47,
+      "lift": 1.46,
       "recall": 2.3,
       "fpr": 1.4,
       "avgFwdDd": -7.6,
@@ -39,21 +51,9 @@ const TECHNICAL_DATA = {
       "precision": 31.5,
       "lift": 1.38,
       "recall": 21.1,
-      "fpr": 14.0,
+      "fpr": 14.1,
       "avgFwdDd": -9.2,
       "medianFwdDd": -7.1
-    },
-    {
-      "name": "ATR 分位 > 80%（高波动）",
-      "kind": "波动率",
-      "signalDays": 165,
-      "triggers": 30,
-      "precision": 27.9,
-      "lift": 1.23,
-      "recall": 8.2,
-      "fpr": 6.5,
-      "avgFwdDd": -6.8,
-      "medianFwdDd": -3.2
     },
     {
       "name": "周 MACD 线 < 信号线",
@@ -118,8 +118,8 @@ const TECHNICAL_DATA = {
     {
       "name": "MACD 线 < 信号线",
       "kind": "动量",
-      "signalDays": 713,
-      "triggers": 98,
+      "signalDays": 712,
+      "triggers": 100,
       "precision": 23.3,
       "lift": 1.02,
       "recall": 29.7,
@@ -135,7 +135,7 @@ const TECHNICAL_DATA = {
       "precision": 20.9,
       "lift": 0.92,
       "recall": 15.2,
-      "fpr": 17.5,
+      "fpr": 17.6,
       "avgFwdDd": -6.6,
       "medianFwdDd": -3.1
     },
@@ -154,13 +154,13 @@ const TECHNICAL_DATA = {
     {
       "name": "RSI(14) > 70（超买）",
       "kind": "超买",
-      "signalDays": 232,
+      "signalDays": 227,
       "triggers": 65,
-      "precision": 16.4,
-      "lift": 0.72,
+      "precision": 16.7,
+      "lift": 0.74,
       "recall": 6.8,
-      "fpr": 10.6,
-      "avgFwdDd": -6.7,
+      "fpr": 10.3,
+      "avgFwdDd": -6.9,
       "medianFwdDd": -2.4
     },
     {
@@ -204,14 +204,14 @@ const TECHNICAL_DATA = {
     {
       "name": "ATR 分位 > 80%（高波动）",
       "kind": "波动率",
-      "signalDays": 511,
-      "triggers": 29,
-      "precision": 37.8,
-      "lift": 1.61,
+      "signalDays": 475,
+      "triggers": 23,
+      "precision": 40.6,
+      "lift": 1.74,
       "recall": 34.5,
-      "fpr": 17.4,
-      "avgFwdDd": -7.4,
-      "medianFwdDd": -4.9
+      "fpr": 15.4,
+      "avgFwdDd": -7.9,
+      "medianFwdDd": -6.0
     },
     {
       "name": "收盘 < 200 日均线",
@@ -300,12 +300,12 @@ const TECHNICAL_DATA = {
     {
       "name": "MACD 线 < 信号线",
       "kind": "动量",
-      "signalDays": 1133,
-      "triggers": 105,
+      "signalDays": 1132,
+      "triggers": 107,
       "precision": 25.4,
       "lift": 1.09,
       "recall": 51.5,
-      "fpr": 46.2,
+      "fpr": 46.1,
       "avgFwdDd": -6.6,
       "medianFwdDd": -4.0
     },
@@ -353,21 +353,21 @@ const TECHNICAL_DATA = {
       "precision": 18.6,
       "lift": 0.8,
       "recall": 4.8,
-      "fpr": 6.4,
+      "fpr": 6.5,
       "avgFwdDd": -6.0,
       "medianFwdDd": -3.5
     },
     {
       "name": "RSI(14) > 70（超买）",
       "kind": "超买",
-      "signalDays": 247,
+      "signalDays": 242,
       "triggers": 68,
-      "precision": 16.6,
-      "lift": 0.71,
+      "precision": 16.9,
+      "lift": 0.72,
       "recall": 7.3,
-      "fpr": 11.3,
-      "avgFwdDd": -6.8,
-      "medianFwdDd": -2.5
+      "fpr": 11.0,
+      "avgFwdDd": -6.9,
+      "medianFwdDd": -2.6
     },
     {
       "name": "布林带宽 < 20% 分位（挤压）",
@@ -406,114 +406,114 @@ const TECHNICAL_DATA = {
       "medianFwdDd": -2.4
     }
   ],
-  "nearHighBaseRate": 22.7,
+  "nearHighBaseRate": 22.8,
   "models": {
     "fundamental": {
       "top20": {
-        "n": 795,
-        "alerts": 160,
+        "n": 796,
+        "alerts": 161,
         "hits": 17,
-        "alertRate": 20.1,
+        "alertRate": 20.2,
         "precision": 10.6,
         "precisionCI": [
           6.7,
-          16.4
+          16.3
         ],
         "recall": 11.4,
-        "fpr": 22.1,
-        "auc": 0.364,
+        "fpr": 22.3,
+        "auc": 0.368,
         "baseRate": 18.7,
-        "lift": 0.57
+        "lift": 0.56
       },
       "top10": {
-        "n": 795,
-        "alerts": 81,
+        "n": 796,
+        "alerts": 82,
         "hits": 11,
-        "alertRate": 10.2,
-        "precision": 13.6,
+        "alertRate": 10.3,
+        "precision": 13.4,
         "precisionCI": [
-          7.8,
-          22.7
+          7.7,
+          22.4
         ],
         "recall": 7.4,
-        "fpr": 10.8,
-        "auc": 0.364,
+        "fpr": 11.0,
+        "auc": 0.368,
         "baseRate": 18.7,
         "lift": 0.72
       }
     },
     "technical": {
       "top20": {
-        "n": 775,
-        "alerts": 156,
+        "n": 776,
+        "alerts": 157,
         "hits": 48,
-        "alertRate": 20.1,
-        "precision": 30.8,
+        "alertRate": 20.2,
+        "precision": 30.6,
         "precisionCI": [
-          24.1,
-          38.4
+          23.9,
+          38.2
         ],
         "recall": 32.2,
-        "fpr": 17.3,
-        "auc": 0.535,
+        "fpr": 17.4,
+        "auc": 0.536,
         "baseRate": 19.2,
-        "lift": 1.6
+        "lift": 1.59
       },
       "top10": {
-        "n": 775,
-        "alerts": 79,
-        "hits": 33,
-        "alertRate": 10.2,
-        "precision": 41.8,
+        "n": 776,
+        "alerts": 80,
+        "hits": 32,
+        "alertRate": 10.3,
+        "precision": 40.0,
         "precisionCI": [
-          31.5,
-          52.8
+          30.0,
+          51.0
         ],
-        "recall": 22.1,
-        "fpr": 7.3,
-        "auc": 0.535,
+        "recall": 21.5,
+        "fpr": 7.7,
+        "auc": 0.536,
         "baseRate": 19.2,
-        "lift": 2.17
+        "lift": 2.08
       }
     },
     "combined": {
       "top20": {
-        "n": 775,
-        "alerts": 156,
+        "n": 776,
+        "alerts": 157,
         "hits": 39,
-        "alertRate": 20.1,
-        "precision": 25.0,
+        "alertRate": 20.2,
+        "precision": 24.8,
         "precisionCI": [
-          18.9,
-          32.3
+          18.7,
+          32.1
         ],
         "recall": 26.2,
-        "fpr": 18.7,
-        "auc": 0.477,
+        "fpr": 18.8,
+        "auc": 0.479,
         "baseRate": 19.2,
-        "lift": 1.3
+        "lift": 1.29
       },
       "top10": {
-        "n": 775,
-        "alerts": 79,
-        "hits": 19,
-        "alertRate": 10.2,
-        "precision": 24.1,
+        "n": 776,
+        "alerts": 80,
+        "hits": 20,
+        "alertRate": 10.3,
+        "precision": 25.0,
         "precisionCI": [
-          16.0,
-          34.5
+          16.8,
+          35.5
         ],
-        "recall": 12.8,
+        "recall": 13.4,
         "fpr": 9.6,
-        "auc": 0.477,
+        "auc": 0.479,
         "baseRate": 19.2,
-        "lift": 1.25
+        "lift": 1.3
       }
     }
   },
   "rules": {
     "fund_score >= 45": {
-      "n": 973,
+      "n": 974,
       "alerts": 10,
       "hits": 0,
       "alertRate": 1.0,
@@ -525,11 +525,11 @@ const TECHNICAL_DATA = {
       "recall": 0.0,
       "fpr": 1.3,
       "auc": 0.493,
-      "baseRate": 21.1,
+      "baseRate": 21.0,
       "lift": 0.0
     },
     "fund_pct >= 80": {
-      "n": 973,
+      "n": 974,
       "alerts": 185,
       "hits": 38,
       "alertRate": 19.0,
@@ -541,11 +541,11 @@ const TECHNICAL_DATA = {
       "recall": 18.5,
       "fpr": 19.1,
       "auc": 0.497,
-      "baseRate": 21.1,
-      "lift": 0.97
+      "baseRate": 21.0,
+      "lift": 0.98
     },
     "RSI(14) > 70": {
-      "n": 973,
+      "n": 974,
       "alerts": 119,
       "hits": 18,
       "alertRate": 12.2,
@@ -555,9 +555,9 @@ const TECHNICAL_DATA = {
         22.6
       ],
       "recall": 8.8,
-      "fpr": 13.2,
+      "fpr": 13.1,
       "auc": 0.478,
-      "baseRate": 21.1,
+      "baseRate": 21.0,
       "lift": 0.72
     }
   },
@@ -569,16 +569,16 @@ const TECHNICAL_DATA = {
     "yearsAboveBase": 2
   },
   "bestIndicator": {
-    "name": "周布林带宽 < 20% 分位",
-    "kind": "周线",
-    "signalDays": 375,
-    "triggers": 19,
-    "precision": 31.5,
-    "lift": 1.38,
-    "recall": 21.1,
-    "fpr": 14.0,
-    "avgFwdDd": -9.2,
-    "medianFwdDd": -7.1
+    "name": "ATR 分位 > 80%（高波动）",
+    "kind": "波动率",
+    "signalDays": 129,
+    "triggers": 24,
+    "precision": 35.7,
+    "lift": 1.57,
+    "recall": 8.2,
+    "fpr": 4.5,
+    "avgFwdDd": -8.5,
+    "medianFwdDd": -6.1
   },
   "bestRule": "fund_pct >= 80",
   "yearly": [
@@ -596,14 +596,14 @@ const TECHNICAL_DATA = {
       "skipped": false,
       "fundamental_precision20": 6.0,
       "fundamental_recall20": 6.7,
-      "fundamental_auc": 0.157,
+      "fundamental_auc": 0.193,
       "fundamental_alerts20": 50,
       "fundamental_precision10": 4.0,
       "fundamental_recall10": 2.2,
       "fundamental_alerts10": 25,
       "technical_precision20": 0.0,
       "technical_recall20": 0.0,
-      "technical_auc": 0.103,
+      "technical_auc": 0.1,
       "technical_alerts20": 50,
       "technical_precision10": 0.0,
       "technical_recall10": 0.0,
@@ -641,21 +641,21 @@ const TECHNICAL_DATA = {
       "skipped": false,
       "fundamental_precision20": 2.0,
       "fundamental_recall20": 1.6,
-      "fundamental_auc": 0.178,
+      "fundamental_auc": 0.176,
       "fundamental_alerts20": 49,
       "fundamental_precision10": 0.0,
       "fundamental_recall10": 0.0,
       "fundamental_alerts10": 25,
       "technical_precision20": 42.9,
       "technical_recall20": 33.3,
-      "technical_auc": 0.714,
+      "technical_auc": 0.712,
       "technical_alerts20": 49,
-      "technical_precision10": 52.0,
-      "technical_recall10": 20.6,
+      "technical_precision10": 48.0,
+      "technical_recall10": 19.0,
       "technical_alerts10": 25,
       "combined_precision20": 16.3,
       "combined_recall20": 12.7,
-      "combined_auc": 0.534,
+      "combined_auc": 0.529,
       "combined_alerts20": 49,
       "combined_precision10": 16.0,
       "combined_recall10": 6.3,
@@ -672,24 +672,24 @@ const TECHNICAL_DATA = {
       "skipped": false,
       "fundamental_precision20": 31.7,
       "fundamental_recall20": 31.7,
-      "fundamental_auc": 0.562,
+      "fundamental_auc": 0.57,
       "fundamental_alerts20": 41,
       "fundamental_precision10": 47.6,
       "fundamental_recall10": 24.4,
       "fundamental_alerts10": 21,
       "technical_precision20": 65.9,
       "technical_recall20": 65.9,
-      "technical_auc": 0.929,
+      "technical_auc": 0.93,
       "technical_alerts20": 41,
       "technical_precision10": 95.2,
       "technical_recall10": 48.8,
       "technical_alerts10": 21,
       "combined_precision20": 75.6,
       "combined_recall20": 75.6,
-      "combined_auc": 0.945,
+      "combined_auc": 0.947,
       "combined_alerts20": 41,
-      "combined_precision10": 71.4,
-      "combined_recall10": 36.6,
+      "combined_precision10": 76.2,
+      "combined_recall10": 39.0,
       "combined_alerts10": 21,
       "rule45_precision": 0.0,
       "rule45_alerts": 7,
@@ -698,30 +698,30 @@ const TECHNICAL_DATA = {
     },
     {
       "year": 2026,
-      "testDays": 100,
+      "testDays": 101,
       "baseRate": 0.0,
       "skipped": false,
       "fundamental_precision20": 0.0,
       "fundamental_recall20": null,
       "fundamental_auc": null,
-      "fundamental_alerts20": 20,
+      "fundamental_alerts20": 21,
       "fundamental_precision10": 0.0,
       "fundamental_recall10": null,
-      "fundamental_alerts10": 10,
+      "fundamental_alerts10": 11,
       "technical_precision20": 0.0,
       "technical_recall20": null,
       "technical_auc": null,
-      "technical_alerts20": 16,
+      "technical_alerts20": 17,
       "technical_precision10": 0.0,
       "technical_recall10": null,
-      "technical_alerts10": 8,
+      "technical_alerts10": 9,
       "combined_precision20": 0.0,
       "combined_recall20": null,
       "combined_auc": null,
-      "combined_alerts20": 16,
+      "combined_alerts20": 17,
       "combined_precision10": 0.0,
       "combined_recall10": null,
-      "combined_alerts10": 8,
+      "combined_alerts10": 9,
       "rule45_precision": null,
       "rule45_alerts": 0,
       "rule80_precision": 0.0,
@@ -3614,6 +3614,12 @@ const TECHNICAL_DATA = {
       "close": 705.29,
       "sma200": 735.34,
       "dd": -9.5
+    },
+    {
+      "d": "2026-12-18",
+      "close": 697.43,
+      "sma200": 735.4,
+      "dd": -10.5
     }
   ]
 };
