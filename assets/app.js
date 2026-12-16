@@ -1,13 +1,13 @@
 /* ==========================================================================
    美股暴跌预警 · 三层趋势雷达（首页）
    主层：7 条件三层跟踪；辅助：6 信号基本面风险分。
-   数据为 2026-12-14 快照，非实时行情。
+   数据为 2026-12-15 快照，非实时行情。
    ========================================================================== */
 
 "use strict";
 
 const PAGE_DATA = {
-  asOf: "2026-12-14",
+  asOf: "2026-12-15",
 
   layer: {
     score: 7,
@@ -15,41 +15,41 @@ const PAGE_DATA = {
     tier: "警告层",
     tone: "warn",
     confirmed: false,
-    volumeRatio: 0.85,
+    volumeRatio: 1.24,
     volumeThreshold: 1.5,
-    summary: "7/7 条件全部触发；放量 0.85× 低于 1.5×，确认层未成立。",
+    summary: "7/7 条件全部触发；放量 1.24× 低于 1.5×，确认层未成立。",
     tags: [
       { text: "200DMA 下方", tone: "warn" },
       { text: "50DMA 下方", tone: "warn" },
       { text: "周线 30WMA 下方", tone: "warn" },
       { text: "ATR 97% 分位", tone: "warn" },
       { text: "MACD 走弱", tone: "warn" },
-      { text: "RSI 34.1", tone: "mid" },
+      { text: "RSI 31.3", tone: "mid" },
       { text: "VIX 高位", tone: "warn" }
     ],
     conditions: [
-      { name: "收盘 < 200 日均线", type: "趋势", reading: "低于 200DMA −5.2%", percentile: 8, threshold: "后 20% 分位", active: true, note: "长期趋势已破坏" },
-      { name: "收盘 < 50 日均线", type: "趋势", reading: "低于 50DMA −6.70%", percentile: 4, threshold: "后 20% 分位", active: true, note: "短期趋势走弱" },
-      { name: "RSI(14) 后 20%", type: "动量", reading: "RSI 34.1", percentile: 4, threshold: "后 20% 分位", active: true, note: "动量偏弱" },
+      { name: "收盘 < 200 日均线", type: "趋势", reading: "低于 200DMA −6.4%", percentile: 7, threshold: "后 20% 分位", active: true, note: "长期趋势已破坏" },
+      { name: "收盘 < 50 日均线", type: "趋势", reading: "低于 50DMA −7.67%", percentile: 3, threshold: "后 20% 分位", active: true, note: "短期趋势走弱" },
+      { name: "RSI(14) 后 20%", type: "动量", reading: "RSI 31.3", percentile: 3, threshold: "后 20% 分位", active: true, note: "动量偏弱" },
       { name: "周收盘 < 30 周均线", type: "周线", reading: "低于 30WMA −5.99%", percentile: 7, threshold: "后 20% 分位", active: true, note: "周线趋势走弱" },
       { name: "ATR 前 20%", type: "波动率", reading: "ATR 97% 分位", percentile: 97, threshold: "前 20% 分位", active: true, note: "波动率处于高位" },
-      { name: "VIX 前 20%", type: "波动率", reading: "VIX 24.6（84% 分位）", percentile: 84, threshold: "前 20% 分位", active: true, note: "VIX 进入高位" },
-      { name: "MACD 柱后 20%", type: "动量", reading: "MACD 柱 −0.27%/价格", percentile: 16, threshold: "后 20% 分位", active: true, note: "动量转弱" }
+      { name: "VIX 前 20%", type: "波动率", reading: "VIX 25.4（86% 分位）", percentile: 86, threshold: "前 20% 分位", active: true, note: "VIX 进入高位" },
+      { name: "MACD 柱后 20%", type: "动量", reading: "MACD 柱 −0.40%/价格", percentile: 10, threshold: "后 20% 分位", active: true, note: "动量转弱" }
     ]
   },
 
   auxiliary: {
-    score: 30.4,
+    score: 31.0,
     band: "观察",
     tone: "mid",
-    pct: 69.6,
-    note: "辅助分 30.4（观察），主要贡献来自估值 99.6 分位（14.9/15），宽度/利率/宏观都未亮。与主层 7/7 警告出现分歧：技术层先恶化，基本面层尚未确认。",
+    pct: 70.9,
+    note: "辅助分 31.0（观察），主要贡献来自估值 99.6 分位（14.9/15），宽度/利率/宏观都未亮。与主层 7/7 警告出现分歧：技术层先恶化，基本面层尚未确认。",
     signals: [
-      { name: "信用", value: 35.6, weight: 25, contribution: 8.9, note: "信用压力中等" },
+      { name: "信用", value: 36.8, weight: 25, contribution: 9.2, note: "信用压力中等" },
       { name: "宽度", value: 0.0, weight: 20, contribution: 0.0, note: "等权/市值权未恶化" },
       { name: "估值", value: 99.6, weight: 15, contribution: 14.9, note: "CAPE 极高，主要贡献" },
-      { name: "波动率", value: 44.9, weight: 15, contribution: 6.7, note: "VIX/期限结构中位" },
-      { name: "利率", value: 8.0, weight: 10, contribution: 0.8, note: "实际利率/曲线温和" },
+      { name: "波动率", value: 46.1, weight: 15, contribution: 6.9, note: "VIX/期限结构中位" },
+      { name: "利率", value: 4.5, weight: 10, contribution: 0.5, note: "实际利率/曲线温和" },
       { name: "宏观", value: 0.0, weight: 15, contribution: 0.0, note: "失业率未触发" },
       { name: "杠杆/流动性", value: null, weight: null, contribution: null, note: "未建模（NFCI 免费历史不足）" },
       { name: "情绪/资金", value: null, weight: null, contribution: null, note: "未建模（无可靠免费历史）" },

@@ -1,13 +1,13 @@
 /* ==========================================================================
    US Stock Crash Radar · 3-Layer Trend Dashboard (home)
    Main layer: 7-condition 3-tier tracking; auxiliary: 6-signal fundamental risk score.
-   Data is a 2026-12-14 snapshot, not live quotes.
+   Data is a 2026-12-15 snapshot, not live quotes.
    ========================================================================== */
 
 "use strict";
 
 const PAGE_DATA = {
-  asOf: "2026-12-14",
+  asOf: "2026-12-15",
 
   layer: {
     score: 7,
@@ -15,41 +15,41 @@ const PAGE_DATA = {
     tier: "Warning",
     tone: "warn",
     confirmed: false,
-    volumeRatio: 0.85,
+    volumeRatio: 1.24,
     volumeThreshold: 1.5,
-    summary: "All 7 conditions triggered; volume at 0.85× is below 1.5×, so the confirmation tier is not established.",
+    summary: "All 7 conditions triggered; volume at 1.24× is below 1.5×, so the confirmation tier is not established.",
     tags: [
       { text: "Below 200DMA", tone: "warn" },
       { text: "Below 50DMA", tone: "warn" },
       { text: "Below 30WMA (weekly)", tone: "warn" },
       { text: "ATR 97th pct", tone: "warn" },
       { text: "MACD weakening", tone: "warn" },
-      { text: "RSI 34.1", tone: "mid" },
+      { text: "RSI 31.3", tone: "mid" },
       { text: "VIX elevated", tone: "warn" }
     ],
     conditions: [
-      { name: "Close < 200-day MA", type: "Trend", reading: "−5.2% below 200DMA", percentile: 8, threshold: "Bottom 20%", active: true, note: "Long-term trend broken" },
-      { name: "Close < 50-day MA", type: "Trend", reading: "−6.70% below 50DMA", percentile: 4, threshold: "Bottom 20%", active: true, note: "Short-term trend weakening" },
-      { name: "RSI(14) bottom 20%", type: "Momentum", reading: "RSI 34.1", percentile: 4, threshold: "Bottom 20%", active: true, note: "Momentum on the weak side" },
+      { name: "Close < 200-day MA", type: "Trend", reading: "−6.4% below 200DMA", percentile: 7, threshold: "Bottom 20%", active: true, note: "Long-term trend broken" },
+      { name: "Close < 50-day MA", type: "Trend", reading: "−7.67% below 50DMA", percentile: 3, threshold: "Bottom 20%", active: true, note: "Short-term trend weakening" },
+      { name: "RSI(14) bottom 20%", type: "Momentum", reading: "RSI 31.3", percentile: 3, threshold: "Bottom 20%", active: true, note: "Momentum on the weak side" },
       { name: "Weekly close < 30-week MA", type: "Weekly", reading: "−5.99% below 30WMA", percentile: 7, threshold: "Bottom 20%", active: true, note: "Weekly trend weakening" },
       { name: "ATR top 20%", type: "Volatility", reading: "ATR 97th percentile", percentile: 97, threshold: "Top 20%", active: true, note: "Volatility elevated" },
-      { name: "VIX top 20%", type: "Volatility", reading: "VIX 24.6 (84th pct)", percentile: 84, threshold: "Top 20%", active: true, note: "VIX has reached the high zone" },
-      { name: "MACD histogram bottom 20%", type: "Momentum", reading: "MACD hist −0.27% of price", percentile: 16, threshold: "Bottom 20%", active: true, note: "Momentum turning weaker" }
+      { name: "VIX top 20%", type: "Volatility", reading: "VIX 25.4 (86th pct)", percentile: 86, threshold: "Top 20%", active: true, note: "VIX has reached the high zone" },
+      { name: "MACD histogram bottom 20%", type: "Momentum", reading: "MACD hist −0.40% of price", percentile: 10, threshold: "Bottom 20%", active: true, note: "Momentum turning weaker" }
     ]
   },
 
   auxiliary: {
-    score: 30.4,
+    score: 31.0,
     band: "Watch",
     tone: "mid",
-    pct: 69.6,
-    note: "Auxiliary score 30.4 (Watch); the main contribution is valuation at the 99.6th percentile (14.9/15), while breadth/rates/macro are all dark. It diverges from the main layer's 7/7 Warning: the technical layer deteriorated first and the fundamental layer has not confirmed.",
+    pct: 70.9,
+    note: "Auxiliary score 31.0 (Watch); the main contribution is valuation at the 99.6th percentile (14.9/15), while breadth/rates/macro are all dark. It diverges from the main layer's 7/7 Warning: the technical layer deteriorated first and the fundamental layer has not confirmed.",
     signals: [
-      { name: "Credit", value: 35.6, weight: 25, contribution: 8.9, note: "Credit stress moderate" },
+      { name: "Credit", value: 36.8, weight: 25, contribution: 9.2, note: "Credit stress moderate" },
       { name: "Breadth", value: 0.0, weight: 20, contribution: 0.0, note: "Equal/cap weight not deteriorating" },
       { name: "Valuation", value: 99.6, weight: 15, contribution: 14.9, note: "CAPE extremely high — main driver" },
-      { name: "Volatility", value: 44.9, weight: 15, contribution: 6.7, note: "VIX/term structure mid-range" },
-      { name: "Rates", value: 8.0, weight: 10, contribution: 0.8, note: "Real rates/curve benign" },
+      { name: "Volatility", value: 46.1, weight: 15, contribution: 6.9, note: "VIX/term structure mid-range" },
+      { name: "Rates", value: 4.5, weight: 10, contribution: 0.5, note: "Real rates/curve benign" },
       { name: "Macro", value: 0.0, weight: 15, contribution: 0.0, note: "Unemployment not triggered" },
       { name: "Leverage / liquidity", value: null, weight: null, contribution: null, note: "Not modeled (insufficient free NFCI history)" },
       { name: "Sentiment / flows", value: null, weight: null, contribution: null, note: "Not modeled (no reliable free history)" },

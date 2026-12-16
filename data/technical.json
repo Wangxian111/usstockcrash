@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-15 19:03",
+    "generatedAt": "2026-12-16 11:28",
     "windowStart": "2017-11-01",
-    "windowEnd": "2026-06-16",
+    "windowEnd": "2026-06-17",
     "horizonDays": 126,
     "drawdownThreshold": -0.1,
     "baseRate": 23.4,
@@ -20,30 +20,6 @@
   },
   "indicators": [
     {
-      "name": "ATR 分位 > 80%（高波动）",
-      "kind": "波动率",
-      "signalDays": 129,
-      "triggers": 24,
-      "precision": 35.7,
-      "lift": 1.57,
-      "recall": 8.2,
-      "fpr": 4.5,
-      "avgFwdDd": -8.5,
-      "medianFwdDd": -6.1
-    },
-    {
-      "name": "RSI(14) < 40（走弱）",
-      "kind": "动量",
-      "signalDays": 39,
-      "triggers": 28,
-      "precision": 33.3,
-      "lift": 1.46,
-      "recall": 2.3,
-      "fpr": 1.4,
-      "avgFwdDd": -7.6,
-      "medianFwdDd": -4.2
-    },
-    {
       "name": "周布林带宽 < 20% 分位",
       "kind": "周线",
       "signalDays": 375,
@@ -54,6 +30,18 @@
       "fpr": 14.1,
       "avgFwdDd": -9.2,
       "medianFwdDd": -7.1
+    },
+    {
+      "name": "ATR 分位 > 80%（高波动）",
+      "kind": "波动率",
+      "signalDays": 148,
+      "triggers": 29,
+      "precision": 31.1,
+      "lift": 1.37,
+      "recall": 8.2,
+      "fpr": 5.6,
+      "avgFwdDd": -7.6,
+      "medianFwdDd": -4.6
     },
     {
       "name": "周 MACD 线 < 信号线",
@@ -106,10 +94,10 @@
     {
       "name": "成交量 > 1.5×20 日均量",
       "kind": "成交量",
-      "signalDays": 109,
-      "triggers": 77,
-      "precision": 24.8,
-      "lift": 1.09,
+      "signalDays": 110,
+      "triggers": 78,
+      "precision": 24.5,
+      "lift": 1.08,
       "recall": 4.8,
       "fpr": 4.5,
       "avgFwdDd": -6.8,
@@ -118,26 +106,38 @@
     {
       "name": "MACD 线 < 信号线",
       "kind": "动量",
-      "signalDays": 712,
-      "triggers": 100,
-      "precision": 23.3,
+      "signalDays": 715,
+      "triggers": 98,
+      "precision": 23.2,
       "lift": 1.02,
       "recall": 29.7,
-      "fpr": 29.9,
+      "fpr": 30.0,
       "avgFwdDd": -6.7,
       "medianFwdDd": -3.8
     },
     {
       "name": "布林带宽 < 20% 分位（挤压）",
       "kind": "波动率",
-      "signalDays": 406,
+      "signalDays": 408,
       "triggers": 43,
-      "precision": 20.9,
+      "precision": 20.8,
       "lift": 0.92,
       "recall": 15.2,
-      "fpr": 17.6,
-      "avgFwdDd": -6.6,
-      "medianFwdDd": -3.1
+      "fpr": 17.7,
+      "avgFwdDd": -6.5,
+      "medianFwdDd": -3.0
+    },
+    {
+      "name": "RSI(14) < 40（走弱）",
+      "kind": "动量",
+      "signalDays": 63,
+      "triggers": 29,
+      "precision": 20.6,
+      "lift": 0.91,
+      "recall": 2.3,
+      "fpr": 2.7,
+      "avgFwdDd": -4.8,
+      "medianFwdDd": -1.3
     },
     {
       "name": "日线外包下跌",
@@ -154,14 +154,14 @@
     {
       "name": "RSI(14) > 70（超买）",
       "kind": "超买",
-      "signalDays": 227,
-      "triggers": 65,
-      "precision": 16.7,
-      "lift": 0.74,
+      "signalDays": 205,
+      "triggers": 63,
+      "precision": 18.5,
+      "lift": 0.81,
       "recall": 6.8,
-      "fpr": 10.3,
-      "avgFwdDd": -6.9,
-      "medianFwdDd": -2.4
+      "fpr": 9.1,
+      "avgFwdDd": -7.5,
+      "medianFwdDd": -3.0
     },
     {
       "name": "收盘 > 布林上轨",
@@ -204,14 +204,14 @@
     {
       "name": "ATR 分位 > 80%（高波动）",
       "kind": "波动率",
-      "signalDays": 475,
-      "triggers": 23,
-      "precision": 40.6,
-      "lift": 1.74,
+      "signalDays": 494,
+      "triggers": 28,
+      "precision": 39.1,
+      "lift": 1.67,
       "recall": 34.5,
-      "fpr": 15.4,
-      "avgFwdDd": -7.9,
-      "medianFwdDd": -6.0
+      "fpr": 16.5,
+      "avgFwdDd": -7.7,
+      "medianFwdDd": -5.5
     },
     {
       "name": "收盘 < 200 日均线",
@@ -240,22 +240,22 @@
     {
       "name": "RSI(14) < 40（走弱）",
       "kind": "动量",
-      "signalDays": 236,
-      "triggers": 68,
-      "precision": 36.0,
-      "lift": 1.54,
+      "signalDays": 260,
+      "triggers": 69,
+      "precision": 32.7,
+      "lift": 1.4,
       "recall": 15.2,
-      "fpr": 8.3,
-      "avgFwdDd": -7.4,
-      "medianFwdDd": -5.0
+      "fpr": 9.6,
+      "avgFwdDd": -6.7,
+      "medianFwdDd": -4.2
     },
     {
       "name": "成交量 > 1.5×20 日均量",
       "kind": "成交量",
-      "signalDays": 182,
-      "triggers": 115,
-      "precision": 31.9,
-      "lift": 1.36,
+      "signalDays": 183,
+      "triggers": 116,
+      "precision": 31.7,
+      "lift": 1.35,
       "recall": 10.4,
       "fpr": 6.8,
       "avgFwdDd": -7.6,
@@ -300,12 +300,12 @@
     {
       "name": "MACD 线 < 信号线",
       "kind": "动量",
-      "signalDays": 1132,
-      "triggers": 107,
+      "signalDays": 1135,
+      "triggers": 105,
       "precision": 25.4,
-      "lift": 1.09,
+      "lift": 1.08,
       "recall": 51.5,
-      "fpr": 46.1,
+      "fpr": 46.3,
       "avgFwdDd": -6.6,
       "medianFwdDd": -4.0
     },
@@ -346,6 +346,18 @@
       "medianFwdDd": -3.6
     },
     {
+      "name": "RSI(14) > 70（超买）",
+      "kind": "超买",
+      "signalDays": 220,
+      "triggers": 66,
+      "precision": 18.6,
+      "lift": 0.8,
+      "recall": 7.3,
+      "fpr": 9.8,
+      "avgFwdDd": -7.5,
+      "medianFwdDd": -3.5
+    },
+    {
       "name": "日线外包下跌",
       "kind": "K 线形态",
       "signalDays": 145,
@@ -358,27 +370,15 @@
       "medianFwdDd": -3.5
     },
     {
-      "name": "RSI(14) > 70（超买）",
-      "kind": "超买",
-      "signalDays": 242,
-      "triggers": 68,
-      "precision": 16.9,
-      "lift": 0.72,
-      "recall": 7.3,
-      "fpr": 11.0,
-      "avgFwdDd": -6.9,
-      "medianFwdDd": -2.6
-    },
-    {
       "name": "布林带宽 < 20% 分位（挤压）",
       "kind": "波动率",
-      "signalDays": 520,
+      "signalDays": 522,
       "triggers": 56,
       "precision": 16.3,
       "lift": 0.7,
       "recall": 15.2,
-      "fpr": 23.8,
-      "avgFwdDd": -6.0,
+      "fpr": 23.9,
+      "avgFwdDd": -5.9,
       "medianFwdDd": -3.1
     },
     {
@@ -410,7 +410,7 @@
   "models": {
     "fundamental": {
       "top20": {
-        "n": 796,
+        "n": 797,
         "alerts": 161,
         "hits": 17,
         "alertRate": 20.2,
@@ -420,13 +420,13 @@
           16.3
         ],
         "recall": 11.4,
-        "fpr": 22.3,
+        "fpr": 22.2,
         "auc": 0.368,
         "baseRate": 18.7,
         "lift": 0.56
       },
       "top10": {
-        "n": 796,
+        "n": 797,
         "alerts": 82,
         "hits": 11,
         "alertRate": 10.3,
@@ -444,7 +444,7 @@
     },
     "technical": {
       "top20": {
-        "n": 776,
+        "n": 777,
         "alerts": 157,
         "hits": 48,
         "alertRate": 20.2,
@@ -455,12 +455,12 @@
         ],
         "recall": 32.2,
         "fpr": 17.4,
-        "auc": 0.536,
+        "auc": 0.537,
         "baseRate": 19.2,
         "lift": 1.59
       },
       "top10": {
-        "n": 776,
+        "n": 777,
         "alerts": 80,
         "hits": 32,
         "alertRate": 10.3,
@@ -470,15 +470,15 @@
           51.0
         ],
         "recall": 21.5,
-        "fpr": 7.7,
-        "auc": 0.536,
+        "fpr": 7.6,
+        "auc": 0.537,
         "baseRate": 19.2,
-        "lift": 2.08
+        "lift": 2.09
       }
     },
     "combined": {
       "top20": {
-        "n": 776,
+        "n": 777,
         "alerts": 157,
         "hits": 39,
         "alertRate": 20.2,
@@ -489,12 +489,12 @@
         ],
         "recall": 26.2,
         "fpr": 18.8,
-        "auc": 0.479,
+        "auc": 0.478,
         "baseRate": 19.2,
-        "lift": 1.29
+        "lift": 1.3
       },
       "top10": {
-        "n": 776,
+        "n": 777,
         "alerts": 80,
         "hits": 20,
         "alertRate": 10.3,
@@ -505,7 +505,7 @@
         ],
         "recall": 13.4,
         "fpr": 9.6,
-        "auc": 0.479,
+        "auc": 0.478,
         "baseRate": 19.2,
         "lift": 1.3
       }
@@ -513,7 +513,7 @@
   },
   "rules": {
     "fund_score >= 45": {
-      "n": 974,
+      "n": 975,
       "alerts": 10,
       "hits": 0,
       "alertRate": 1.0,
@@ -524,12 +524,12 @@
       ],
       "recall": 0.0,
       "fpr": 1.3,
-      "auc": 0.493,
+      "auc": 0.494,
       "baseRate": 21.0,
       "lift": 0.0
     },
     "fund_pct >= 80": {
-      "n": 974,
+      "n": 975,
       "alerts": 185,
       "hits": 38,
       "alertRate": 19.0,
@@ -545,7 +545,7 @@
       "lift": 0.98
     },
     "RSI(14) > 70": {
-      "n": 974,
+      "n": 975,
       "alerts": 119,
       "hits": 18,
       "alertRate": 12.2,
@@ -569,16 +569,16 @@
     "yearsAboveBase": 2
   },
   "bestIndicator": {
-    "name": "ATR 分位 > 80%（高波动）",
-    "kind": "波动率",
-    "signalDays": 129,
-    "triggers": 24,
-    "precision": 35.7,
-    "lift": 1.57,
-    "recall": 8.2,
-    "fpr": 4.5,
-    "avgFwdDd": -8.5,
-    "medianFwdDd": -6.1
+    "name": "周布林带宽 < 20% 分位",
+    "kind": "周线",
+    "signalDays": 375,
+    "triggers": 19,
+    "precision": 31.5,
+    "lift": 1.38,
+    "recall": 21.1,
+    "fpr": 14.1,
+    "avgFwdDd": -9.2,
+    "medianFwdDd": -7.1
   },
   "bestRule": "fund_pct >= 80",
   "yearly": [
@@ -603,7 +603,7 @@
       "fundamental_alerts10": 25,
       "technical_precision20": 0.0,
       "technical_recall20": 0.0,
-      "technical_auc": 0.1,
+      "technical_auc": 0.102,
       "technical_alerts20": 50,
       "technical_precision10": 0.0,
       "technical_recall10": 0.0,
@@ -641,21 +641,21 @@
       "skipped": false,
       "fundamental_precision20": 2.0,
       "fundamental_recall20": 1.6,
-      "fundamental_auc": 0.176,
+      "fundamental_auc": 0.175,
       "fundamental_alerts20": 49,
       "fundamental_precision10": 0.0,
       "fundamental_recall10": 0.0,
       "fundamental_alerts10": 25,
       "technical_precision20": 42.9,
       "technical_recall20": 33.3,
-      "technical_auc": 0.712,
+      "technical_auc": 0.713,
       "technical_alerts20": 49,
       "technical_precision10": 48.0,
       "technical_recall10": 19.0,
       "technical_alerts10": 25,
       "combined_precision20": 16.3,
       "combined_recall20": 12.7,
-      "combined_auc": 0.529,
+      "combined_auc": 0.524,
       "combined_alerts20": 49,
       "combined_precision10": 16.0,
       "combined_recall10": 6.3,
@@ -672,7 +672,7 @@
       "skipped": false,
       "fundamental_precision20": 31.7,
       "fundamental_recall20": 31.7,
-      "fundamental_auc": 0.57,
+      "fundamental_auc": 0.572,
       "fundamental_alerts20": 41,
       "fundamental_precision10": 47.6,
       "fundamental_recall10": 24.4,
@@ -686,7 +686,7 @@
       "technical_alerts10": 21,
       "combined_precision20": 75.6,
       "combined_recall20": 75.6,
-      "combined_auc": 0.947,
+      "combined_auc": 0.948,
       "combined_alerts20": 41,
       "combined_precision10": 76.2,
       "combined_recall10": 39.0,
@@ -698,7 +698,7 @@
     },
     {
       "year": 2026,
-      "testDays": 101,
+      "testDays": 102,
       "baseRate": 0.0,
       "skipped": false,
       "fundamental_precision20": 0.0,
@@ -729,12 +729,6 @@
     }
   ],
   "series": [
-    {
-      "d": "2017-09-29",
-      "close": 251.23,
-      "sma200": 238.7,
-      "dd": 0.0
-    },
     {
       "d": "2017-10-06",
       "close": 254.37,
@@ -3617,9 +3611,9 @@
     },
     {
       "d": "2026-12-18",
-      "close": 697.43,
-      "sma200": 735.4,
-      "dd": -10.5
+      "close": 688.57,
+      "sma200": 735.41,
+      "dd": -11.6
     }
   ]
 }
