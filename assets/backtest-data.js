@@ -1,6 +1,6 @@
 const BACKTEST_DATA = {
   "meta": {
-    "generatedAt": "2026-12-24 05:57",
+    "generatedAt": "2026-12-25 05:43",
     "windowStart": "2017-06-19",
     "windowEnd": "2026-12-16",
     "priceStart": "2016-12-16",
