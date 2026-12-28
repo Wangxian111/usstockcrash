@@ -1,6 +1,6 @@
 const TECHNICAL_DATA = {
   "meta": {
-    "generatedAt": "2026-12-27 05:26",
+    "generatedAt": "2026-12-28 05:59",
     "windowStart": "2017-11-01",
     "windowEnd": "2026-06-18",
     "horizonDays": 126,
